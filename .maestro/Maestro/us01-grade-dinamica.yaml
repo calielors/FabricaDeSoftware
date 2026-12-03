@@ -39,8 +39,11 @@ appId: com.anonymous.AgendaSUS
 - repeat:
     times: "${output.mesesNavegados}"
     commands:
-      - tapOn:
-          point: "95%,25%"
+      - swipe:
+          from:
+            text: "Sáb"
+          direction: LEFT
+      - waitForAnimationToEnd
 - tapOn:
     text: "${output.diaDoMes}"
     below: "Dom"
