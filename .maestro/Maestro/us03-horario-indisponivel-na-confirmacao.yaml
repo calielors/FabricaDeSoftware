@@ -1,0 +1,73 @@
+appId: com.anonymous.AgendaSUS
+# US-03, critério 2: se o horário escolhido for ocupado por outra pessoa antes da
+# confirmação, o app avisa "Horario indisponivel" e tira o horário da lista.
+onFlowStart:
+  - runScript:
+      file: us03-horario-indisponivel-cleanup.js
+onFlowComplete:
+  - runScript:
+      file: us03-horario-indisponivel-cleanup.js
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "http://.*:80.*"
+    timeout: 60000
+- tapOn: "http://.*:80.*"
+- extendedWaitUntil:
+    visible: "Continue"
+    timeout: 10000
+    optional: true
+- tapOn:
+    text: "Continue"
+    optional: true
+- back:
+    optional: true
+- extendedWaitUntil:
+    visible: "CPF"
+    timeout: 15000
+- tapOn: "CPF"
+- inputText: "${PACIENTE_CPF}"
+- tapOn:
+    text: "Senha"
+    index: 1
+- inputText: "${PACIENTE_SENHA}"
+- tapOn: "Acessar"
+- assertVisible: "Olá, .*!"
+- tapOn: "Agendar consulta"
+- scrollUntilVisible:
+    element:
+      text: "ESF da Luz"
+    direction: DOWN
+- tapOn: "ESF da Luz"
+- tapOn: "Murilo de Araújo"
+- tapOn: "Próximo"
+- runScript:
+    file: consultar-grade.js
+- repeat:
+    times: "${output.mesesNavegados}"
+    commands:
+      - tapOn:
+          point: "95%,25%"
+- tapOn:
+    text: "${output.diaDoMes}"
+    below: "Dom"
+
+# O paciente escolhe o horário...
+- tapOn: "${output.horario}"
+
+# ...e, antes de ele confirmar, outra pessoa ocupa o mesmo horário
+- runScript:
+    file: us03-ocupar-horario.js
+
+- tapOn: "Confirmar Agendamento"
+
+# O app avisa que o horário ficou indisponível
+- extendedWaitUntil:
+    visible: "Horario indisponivel"
+    timeout: 15000
+- assertVisible: "Horario indisponivel. Escolha outro horario disponivel."
+- tapOn: "OK"
+
+# E o horário some da lista de horários disponíveis
+- assertNotVisible: "${output.horario}"
