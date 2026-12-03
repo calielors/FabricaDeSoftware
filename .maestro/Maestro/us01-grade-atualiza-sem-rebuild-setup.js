@@ -1,4 +1,4 @@
-const SUPABASE_URL = "https://szbcloiswybqiwyyejdj.supabase.co";
+// SUPABASE_URL vem das variáveis de ambiente do Maestro (veja .maestro/README.md)
 const SERVICE_KEY = SERVICE_ROLE_KEY; // vem do Env do Maestro Studio
 
 function sbGet(path, key) {

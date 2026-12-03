@@ -20,8 +20,8 @@
  * - Não imprimir token/corpo do login no console.
  */
 
-const SUPABASE_URL = "https://szbcloiswybqiwyyejdj.supabase.co";
-const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6YmNsb2lzd3licWl3eXllamRqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTkzNDk0OTksImV4cCI6MjA3NDkyNTQ5OX0.DjCSY_BLtydN5Fv_ShOXtv1OApVYV69nHgc9UBwEBpA";
+// SUPABASE_URL vem das variáveis de ambiente do Maestro (veja .maestro/README.md)
+const ANON_KEY = SUPABASE_ANON_KEY; // vem das variáveis de ambiente do Maestro
 
 function headersAnon() {
   return { apikey: ANON_KEY, Authorization: "Bearer " + ANON_KEY, "Content-Type": "application/json" };

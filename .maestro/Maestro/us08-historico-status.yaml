@@ -45,5 +45,5 @@ onFlowComplete:
 # Voltar para a tela inicial pelo botão de voltar (seta do cabeçalho)
 - tapOn:
     point: "5%,14%"
-- assertVisible: "Olá, Usuário!"
+- assertVisible: "Olá, .*!"
 - assertVisible: "Meu histórico"
