@@ -19,10 +19,10 @@ appId: com.anonymous.AgendaSUS
     visible: "CPF"
     timeout: 30000
 - tapOn: "CPF"
-- inputText: "123.456.789-00"
+- inputText: "${PACIENTE_CPF}"
 - tapOn:
     text: "Senha"
     index: 1
-- inputText: "ABC123!@#ab"
+- inputText: "${PACIENTE_SENHA}"
 - tapOn: "Acessar"
-- assertVisible: "Olá, Usuário!"
+- assertVisible: "Olá, .*!"

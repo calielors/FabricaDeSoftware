@@ -1,5 +1,5 @@
 // Remove o horário temporário criado pelo setup, deixando o banco limpo após o teste.
-const SUPABASE_URL = "https://szbcloiswybqiwyyejdj.supabase.co";
+// SUPABASE_URL vem das variáveis de ambiente do Maestro (veja .maestro/README.md)
 const SERVICE_KEY = SERVICE_ROLE_KEY;
 
 http.delete(SUPABASE_URL + "/rest/v1/grade_atendimento?id=eq." + output.insertedId, {

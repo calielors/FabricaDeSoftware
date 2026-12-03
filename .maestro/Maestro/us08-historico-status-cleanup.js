@@ -1,5 +1,5 @@
 // Remove as consultas de teste da US-08 (roda no fim do fluxo, mesmo se o teste falhar)
-const SUPABASE_URL = "https://szbcloiswybqiwyyejdj.supabase.co";
+// SUPABASE_URL vem das variáveis de ambiente do Maestro (veja .maestro/README.md)
 const SERVICE_KEY = SERVICE_ROLE_KEY; // vem do ambiente US01 do Maestro
 
 const res = http.delete(

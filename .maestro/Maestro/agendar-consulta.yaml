@@ -2,7 +2,10 @@ appId: com.anonymous.AgendaSUS
 ---
 - launchApp:
     clearState: true
-- tapOn: "http://10.0.2.2:8081"
+- extendedWaitUntil:
+    visible: "http://.*:80.*"
+    timeout: 60000
+- tapOn: "http://.*:80.*"
 - extendedWaitUntil:
     visible: "Continue"
     timeout: 10000
@@ -22,7 +25,7 @@ appId: com.anonymous.AgendaSUS
     index: 1
 - inputText: "${PACIENTE_SENHA}"
 - tapOn: "Acessar"
-- assertVisible: "Olá, Usuário!"
+- assertVisible: "Olá, .*!"
 - tapOn: "Agendar consulta"
 - scrollUntilVisible:
     element:
@@ -38,8 +41,10 @@ appId: com.anonymous.AgendaSUS
     commands:
       - tapOn:
           point: "95%,25%"
-- tapOn: "${output.diaDoMes}"
+- tapOn:
+    text: "${output.diaDoMes}"
+    below: "Dom"
 - tapOn: "${output.horario}"
 - tapOn: "Confirmar Agendamento"
 - tapOn: "OK"
-- assertVisible: "Olá, Usuário!"
+- assertVisible: "Olá, .*!"

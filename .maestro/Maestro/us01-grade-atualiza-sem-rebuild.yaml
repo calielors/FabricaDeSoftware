@@ -25,7 +25,7 @@ appId: com.anonymous.AgendaSUS
     index: 1
 - inputText: "${PACIENTE_SENHA}"
 - tapOn: "Acessar"
-- assertVisible: "Olá, Usuário!"
+- assertVisible: "Olá, .*!"
 - runScript:
     file: us01-grade-atualiza-sem-rebuild-setup.js
 - tapOn: "Agendar consulta"
@@ -41,7 +41,9 @@ appId: com.anonymous.AgendaSUS
     commands:
       - tapOn:
           point: "95%,25%"
-- tapOn: "${output.diaDoMes}"
+- tapOn:
+    text: "${output.diaDoMes}"
+    below: "Dom"
 - assertVisible: "${output.horarioEsperado}"
 - runScript:
     file: us01-grade-atualiza-sem-rebuild-cleanup.js

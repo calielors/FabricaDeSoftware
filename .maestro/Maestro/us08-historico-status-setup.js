@@ -12,8 +12,8 @@
  * Não imprimir tokens nem a SERVICE_ROLE_KEY no console.
  */
 
-const SUPABASE_URL = "https://szbcloiswybqiwyyejdj.supabase.co";
-const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6YmNsb2lzd3licWl3eXllamRqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTkzNDk0OTksImV4cCI6MjA3NDkyNTQ5OX0.DjCSY_BLtydN5Fv_ShOXtv1OApVYV69nHgc9UBwEBpA";
+// SUPABASE_URL vem das variáveis de ambiente do Maestro (veja .maestro/README.md)
+const ANON_KEY = SUPABASE_ANON_KEY; // vem das variáveis de ambiente do Maestro
 const SERVICE_KEY = SERVICE_ROLE_KEY; // vem do ambiente US01 do Maestro
 const PREFIXO = "TESTE US08 AUTO";
 
@@ -41,7 +41,7 @@ http.delete(
 // 2) Descobre o paciente de teste e a unidade
 const loginRes = http.post(SUPABASE_URL + "/functions/v1/login-paciente", {
   headers: headersAnon(),
-  body: JSON.stringify({ cpf: "12345678900", password: "ABC123!@#ab" })
+  body: JSON.stringify({ cpf: String(PACIENTE_CPF).replace(/\D/g, ""), password: PACIENTE_SENHA })
 });
 console.log("Status login: " + loginRes.status);
 const sessao = json(loginRes.body);
