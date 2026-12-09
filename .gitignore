@@ -41,3 +41,5 @@ yarn-error.*
 /ios
 /android
 platform-tools-latest-linux.zip
+# resultados do E2E (build.json, APK, junit.xml, logs): veja docs/build-e-e2e.md
+e2e-resultado/

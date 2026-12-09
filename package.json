@@ -14,6 +14,9 @@
     "db:test": "supabase test db",
     "smtp:configurar": "node scripts/configurar-smtp.mjs",
     "smtp:test": "node --test scripts/configurar-smtp.test.mjs",
+    "e2e:maestro": "bash scripts/e2e/rodar-maestro.sh",
+    "e2e:evidencia": "node scripts/e2e/evidencia.mjs",
+    "e2e:test": "node --test scripts/e2e/evidencia.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

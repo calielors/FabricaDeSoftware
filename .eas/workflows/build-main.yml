@@ -1,0 +1,21 @@
+# Build do app a cada push na `main` (o EAS registra o commit em cada build).
+# Antes este workflow só disparava na branch `dev`, que não existe no repositório, então nunca rodava.
+#
+# Rodar à mão, de qualquer branch:  eas workflow:run .eas/workflows/build-main.yml
+#
+# O build usado pelos testes do Maestro é outro (perfil `e2e`), gerado pelo workflow
+# .github/workflows/e2e.yml. Veja docs/build-e-e2e.md.
+name: Build (main)
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build Android (preview)
+    type: build
+    params:
+      platform: android
+      profile: preview

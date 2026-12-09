@@ -18,6 +18,10 @@
       "android": {
         "buildType": "apk"
       }
+    },
+    "e2e": {
+      "extends": "development",
+      "withoutCredentials": true
     }
   },
   "submit": {
