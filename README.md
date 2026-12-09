@@ -86,3 +86,14 @@ O workflow [`.github/workflows/ci.yml`](.github/workflows/ci.yml) roda no GitHub
 O CI não usa secrets: o build web recebe uma URL e uma chave de mentira, só para conferir que compila. As Edge Functions (Deno) ficam fora do `typecheck`.
 
 Se um job falhar, o PR fica com um X vermelho. Clique em "Details" para ver qual passo falhou e rode o mesmo comando na sua máquina para reproduzir.
+
+# Build do EAS e testes E2E (Maestro)
+
+- **Build a cada push na `main`**: [`.eas/workflows/build-main.yml`](.eas/workflows/build-main.yml) gera o build Android (perfil `preview`) no EAS.
+- **Build + Maestro no mesmo commit**: o workflow [`.github/workflows/e2e.yml`](.github/workflows/e2e.yml) gera um build no EAS (perfil `e2e`), confere que ele é do commit testado e roda os fluxos do Maestro nesse APK, contra o Supabase local. O resumo da execução traz o commit, o link do build e o resultado de cada fluxo. Precisa do secret `EXPO_TOKEN`.
+
+Como configurar, rodar e onde pegar os links: [docs/build-e-e2e.md](docs/build-e-e2e.md).
+
+# Quem entregou o quê
+
+[docs/relatorio-entregas.md](docs/relatorio-entregas.md) liga a entrega de cada integrante ao PR, ao commit e ao ticket do Jira. A [matriz de rastreabilidade](docs/matriz-rastreabilidade.md) liga cada requisito ao ticket e aos testes.
