@@ -6,7 +6,7 @@
 
 ## Como este relatório foi montado
 
-- **Fonte**: o histórico da `main` (`git log`) e os Pull Requests #1 a #11 do repositório
+- **Fonte**: o histórico da `main` (`git log`) e os Pull Requests #1 a #12 do repositório
   [joaopedrogehlen25/FabricaDeSoftware](https://github.com/joaopedrogehlen25/FabricaDeSoftware). Período: 20/09/2026 a 08/12/2026.
 - **Ticket**: o código que aparece na mensagem do commit, no nome da branch ou no título do PR. `US-xx` é o
   código da história no Jira; `SCRUM-nn` é a chave do card. Quando o commit não cita código, a coluna diz de onde ele foi tirado.
@@ -21,7 +21,7 @@
 | Integrante | GitHub | PRs de autoria | Commits direto na `main` | Tickets |
 |---|---|---|---|---|
 | Felipe dos Santos | [felipesantos100504](https://github.com/felipesantos100504) | #3, #4, #5, #8, #9, #10 | 1 | US-01, US-02, US-03 (SCRUM-53), US-08, US-16, US-18 (SCRUM-68), US-20 (SCRUM-70), SCRUM-90 |
-| Luiz Eduardo Jelonschek | [SonyBlackk](https://github.com/SonyBlackk) | #2 | 7 | US-04, US-06, US-11, US-20, US-21, [BE] SMTP externo |
+| Luiz Eduardo Jelonschek | [SonyBlackk](https://github.com/SonyBlackk) | #2, #12 (aberto) | 7 | US-04, US-06, US-11, US-20, US-21, [BE] SMTP externo |
 | Victor Galvão | [brb193](https://github.com/brb193) | #1 | 4 | US-01, US-02, US-03, US-08 |
 | João Paulo Veronese | [JPVeronese](https://github.com/JPVeronese) | #6 | 1 | US-07, US-13, subtarefas [FE] |
 | Mariane Aparecida | [MarianeAparecida](https://github.com/MarianeAparecida) | #11 | 0 | US-24, US-25 (épico SCRUM-50) |
@@ -55,6 +55,7 @@ Os links de commit e de PR levam ao GitHub.
 | Redefinição de senha pela web | US-11 | [#2](https://github.com/joaopedrogehlen25/FabricaDeSoftware/pull/2) | [`f7c96c9`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/f7c96c9), [`0d101d3`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/0d101d3) | `app/recuperarSenha/` |
 | Envio de e-mails do Auth por SMTP externo; Docker da versão web | [BE] Integrar envio de e-mails com SMTP externo | [#2](https://github.com/joaopedrogehlen25/FabricaDeSoftware/pull/2) | [`2f058d1`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/2f058d1) | `scripts/configurar-smtp.mjs` (8 testes), `docs/envio-de-email.md` |
 | Ajustes no README (três edições de uma linha) | sem ticket | sem PR | [`a9b5062`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/a9b5062), [`90a77af`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/90a77af), [`31cd19a`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/31cd19a) | `README.md` |
+| Build do EAS na `main`, E2E com Maestro no mesmo commit e este relatório | SCRUM-81 (relatório); pedido do professor (build + Maestro) | [#12](https://github.com/joaopedrogehlen25/FabricaDeSoftware/pull/12), aberto | [`fe71a7d`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/fe71a7d), [`3916157`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/3916157) | `.github/workflows/e2e.yml`, `docs/build-e-e2e.md`, `docs/relatorio-entregas.md` |
 | Credenciais em variáveis de ambiente e segredos do EAS | US-21 | **não mesclado**, sem PR | [`90284b7`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/90284b7), na branch `claude/gifted-gates-nnw613` | Fora da `main`. Veja "Pendências" |
 
 ### Victor Galvão
@@ -108,7 +109,7 @@ Os links de commit e de PR levam ao GitHub.
 | US-20 · SCRUM-70 | Luiz (políticas e testes), Felipe (correção) | `81d8c3b`, #4 |
 | US-21 | Luiz | `90284b7`, fora da `main` |
 | US-24, US-25 · épico SCRUM-50 | Mariane | #11 |
-| SCRUM-81 | João Pedro | Issue #7 |
+| SCRUM-81 | João Pedro (organização das Issues), Luiz (este relatório) | Issue #7, #12 |
 | SCRUM-90 | Felipe | #8, #10 |
 | [BE] SMTP externo | Luiz | #2 |
 | Subtarefas [FE] do portal | João Paulo | #6 |
