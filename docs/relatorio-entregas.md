@@ -1,31 +1,33 @@
 # Relatório de entregas por integrante
 
-> SCRUM-81 · 08/12/2026, com base na `main` no commit [`a86f60a`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/a86f60a) (merge do PR #11).
+> SCRUM-81 · 09/12/2026, com base na `main` no commit [`7c7c396`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/7c7c396) (merge do PR #12).
 > Liga a entrega de cada integrante ao Pull Request, ao commit e ao ticket do Jira.
 > Requisito por requisito, com os casos de teste: [matriz de rastreabilidade](matriz-rastreabilidade.md).
 
 ## Como este relatório foi montado
 
 - **Fonte**: o histórico da `main` (`git log`) e os Pull Requests #1 a #12 do repositório
-  [joaopedrogehlen25/FabricaDeSoftware](https://github.com/joaopedrogehlen25/FabricaDeSoftware). Período: 20/09/2026 a 08/12/2026.
+  [joaopedrogehlen25/FabricaDeSoftware](https://github.com/joaopedrogehlen25/FabricaDeSoftware). Período: 20/09/2026 a 09/12/2026.
 - **Ticket**: o código que aparece na mensagem do commit, no nome da branch ou no título do PR. `US-xx` é o
   código da história no Jira; `SCRUM-nn` é a chave do card. Quando o commit não cita código, a coluna diz de onde ele foi tirado.
 - **PR**: "sem PR" quer dizer que o commit foi enviado direto para a `main`. As entregas de código sem PR são
   todas de até 07/10/2026; o primeiro PR mesclado é de 19/10/2026. Nesses casos a ligação é o link do commit.
 - **Quem não aparece**: integrante sem commit nem PR no repositório (trabalho só no Jira, no Figma ou nos
   documentos) não aparece aqui. Complete pelo Jira, no quadro da sprint.
-- O endereço do site do Jira não está no repositório, por isso as chaves `SCRUM-nn` estão como texto, sem link.
+- **Jira**: os tickets ficam no [quadro do projeto SCRUM](https://marianebiazzi21.atlassian.net/jira/software/projects/SCRUM/boards/1).
+  A chave de cada história é o número da US mais 50 (US-01 = SCRUM-51, ..., US-25 = SCRUM-75), conferido no Jira
+  em 09/12/2026. Os links estão na tabela "Por ticket".
 
 ## Resumo
 
 | Integrante | GitHub | PRs de autoria | Commits direto na `main` | Tickets |
 |---|---|---|---|---|
 | Felipe dos Santos | [felipesantos100504](https://github.com/felipesantos100504) | #3, #4, #5, #8, #9, #10 | 1 | US-01, US-02, US-03 (SCRUM-53), US-08, US-16, US-18 (SCRUM-68), US-20 (SCRUM-70), SCRUM-90 |
-| Luiz Eduardo Jelonschek | [SonyBlackk](https://github.com/SonyBlackk) | #2, #12 (aberto) | 7 | US-04, US-06, US-11, US-20, US-21, [BE] SMTP externo |
+| Luiz Eduardo Jelonschek | [SonyBlackk](https://github.com/SonyBlackk) | #2, #12 | 7 | US-04, US-06, US-11, US-20, US-21, [BE] SMTP externo |
 | Victor Galvão | [brb193](https://github.com/brb193) | #1 | 4 | US-01, US-02, US-03, US-08 |
 | João Paulo Veronese | [JPVeronese](https://github.com/JPVeronese) | #6 | 1 | US-07, US-13, subtarefas [FE] |
 | Mariane Aparecida | [MarianeAparecida](https://github.com/MarianeAparecida) | #11 | 0 | US-24, US-25 (épico SCRUM-50) |
-| João Pedro Gehlen | [joaopedrogehlen25](https://github.com/joaopedrogehlen25) | nenhum (mesclou 7) | 3 | SCRUM-81 |
+| João Pedro Gehlen | [joaopedrogehlen25](https://github.com/joaopedrogehlen25) | nenhum (mesclou 8) | 3 | SCRUM-81 |
 
 ## Entregas de cada integrante
 
@@ -55,7 +57,7 @@ Os links de commit e de PR levam ao GitHub.
 | Redefinição de senha pela web | US-11 | [#2](https://github.com/joaopedrogehlen25/FabricaDeSoftware/pull/2) | [`f7c96c9`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/f7c96c9), [`0d101d3`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/0d101d3) | `app/recuperarSenha/` |
 | Envio de e-mails do Auth por SMTP externo; Docker da versão web | [BE] Integrar envio de e-mails com SMTP externo | [#2](https://github.com/joaopedrogehlen25/FabricaDeSoftware/pull/2) | [`2f058d1`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/2f058d1) | `scripts/configurar-smtp.mjs` (8 testes), `docs/envio-de-email.md` |
 | Ajustes no README (três edições de uma linha) | sem ticket | sem PR | [`a9b5062`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/a9b5062), [`90a77af`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/90a77af), [`31cd19a`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/31cd19a) | `README.md` |
-| Build do EAS na `main`, E2E com Maestro no mesmo commit e este relatório | SCRUM-81 (relatório); pedido do professor (build + Maestro) | [#12](https://github.com/joaopedrogehlen25/FabricaDeSoftware/pull/12), aberto | [`fe71a7d`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/fe71a7d), [`3916157`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/3916157) | `.github/workflows/e2e.yml`, `docs/build-e-e2e.md`, `docs/relatorio-entregas.md` |
+| Build do EAS na `main`, E2E com Maestro no mesmo commit e este relatório | SCRUM-81 (relatório); pedido do professor (build + Maestro) | [#12](https://github.com/joaopedrogehlen25/FabricaDeSoftware/pull/12) | [`fe71a7d`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/fe71a7d), [`3916157`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/3916157) | `.github/workflows/e2e.yml`, `docs/build-e-e2e.md`, `docs/relatorio-entregas.md` |
 | Credenciais em variáveis de ambiente e segredos do EAS | US-21 | **não mesclado**, sem PR | [`90284b7`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/90284b7), na branch `claude/gifted-gates-nnw613` | Fora da `main`. Veja "Pendências" |
 
 ### Victor Galvão
@@ -89,30 +91,30 @@ Os links de commit e de PR levam ao GitHub.
 |---|---|---|---|---|
 | Padronização de nomes de estilos, componentes e utilitários; cores movidas para o tema | sem ticket | sem PR | [`3ba0570`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/3ba0570), [`c8a825e`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/c8a825e), [`60d85d6`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/60d85d6) | `app/`, `src/styles/`, `src/components/` |
 | [PO] Organizar Issues no GitHub com responsável e vincular cada entrega ao PR | SCRUM-81 · épico SCRUM-50 | Issue [#7](https://github.com/joaopedrogehlen25/FabricaDeSoftware/issues/7), aberta | [`d1584cb`](https://github.com/joaopedrogehlen25/FabricaDeSoftware/commit/d1584cb), na branch `feature/SCRUM-81-teste` (teste da integração com o Jira, não mesclado) | Este relatório atende ao item "cada entrega ligada ao seu PR" |
-| Revisão e merge dos PRs #1, #4, #5, #6, #8, #9 e #10 | — | — | — | Aba Pull requests |
+| Revisão e merge dos PRs #1, #4, #5, #6, #8, #9, #10 e #12 | — | — | — | Aba Pull requests |
 
 ## Por ticket
 
-| Ticket | Quem | PR ou commit |
-|---|---|---|
-| US-01 | Victor (implementação), Felipe (teste E2E) | `2f98f76`, `d00321f` |
-| US-02 | Victor (implementação e teste do banco), Felipe (teste E2E) | `a224b67`, `d00321f` |
-| US-03 · SCRUM-53 | Victor (implementação e teste do banco), Felipe (testes E2E) | `41649d7`, `d00321f`, #9 |
-| US-04 | Luiz | `ddccf5d` |
-| US-06 | Luiz | `7bf39d8` |
-| US-07 | João Paulo | `b62e846` |
-| US-08 | Victor (implementação e teste do banco), Felipe (teste E2E) | #1 |
-| US-11 | Luiz | #2 |
-| US-13 | João Paulo | #6 |
-| US-16 | Felipe (testes do banco) | #3 |
-| US-18 · SCRUM-68 | Felipe | #5 |
-| US-20 · SCRUM-70 | Luiz (políticas e testes), Felipe (correção) | `81d8c3b`, #4 |
-| US-21 | Luiz | `90284b7`, fora da `main` |
-| US-24, US-25 · épico SCRUM-50 | Mariane | #11 |
-| SCRUM-81 | João Pedro (organização das Issues), Luiz (este relatório) | Issue #7, #12 |
-| SCRUM-90 | Felipe | #8, #10 |
-| [BE] SMTP externo | Luiz | #2 |
-| Subtarefas [FE] do portal | João Paulo | #6 |
+| Ticket | Jira | Quem | PR ou commit |
+|---|---|---|---|
+| US-01 | [SCRUM-51](https://marianebiazzi21.atlassian.net/browse/SCRUM-51) | Victor (implementação), Felipe (teste E2E) | `2f98f76`, `d00321f` |
+| US-02 | [SCRUM-52](https://marianebiazzi21.atlassian.net/browse/SCRUM-52) | Victor (implementação e teste do banco), Felipe (teste E2E) | `a224b67`, `d00321f` |
+| US-03 | [SCRUM-53](https://marianebiazzi21.atlassian.net/browse/SCRUM-53) | Victor (implementação e teste do banco), Felipe (testes E2E) | `41649d7`, `d00321f`, #9 |
+| US-04 | [SCRUM-54](https://marianebiazzi21.atlassian.net/browse/SCRUM-54) | Luiz | `ddccf5d` |
+| US-06 | [SCRUM-56](https://marianebiazzi21.atlassian.net/browse/SCRUM-56) | Luiz | `7bf39d8` |
+| US-07 | [SCRUM-57](https://marianebiazzi21.atlassian.net/browse/SCRUM-57) | João Paulo | `b62e846` |
+| US-08 | [SCRUM-58](https://marianebiazzi21.atlassian.net/browse/SCRUM-58) | Victor (implementação e teste do banco), Felipe (teste E2E) | #1 |
+| US-11 | [SCRUM-61](https://marianebiazzi21.atlassian.net/browse/SCRUM-61) | Luiz | #2 |
+| US-13 | [SCRUM-63](https://marianebiazzi21.atlassian.net/browse/SCRUM-63) | João Paulo | #6 |
+| US-16 | [SCRUM-66](https://marianebiazzi21.atlassian.net/browse/SCRUM-66) | Felipe (testes do banco) | #3 |
+| US-18 | [SCRUM-68](https://marianebiazzi21.atlassian.net/browse/SCRUM-68) | Felipe | #5 |
+| US-20 | [SCRUM-70](https://marianebiazzi21.atlassian.net/browse/SCRUM-70) | Luiz (políticas e testes), Felipe (correção) | `81d8c3b`, #4 |
+| US-21 | [SCRUM-71](https://marianebiazzi21.atlassian.net/browse/SCRUM-71) | Luiz | `90284b7`, fora da `main` |
+| US-24, US-25 | [SCRUM-74](https://marianebiazzi21.atlassian.net/browse/SCRUM-74), [SCRUM-75](https://marianebiazzi21.atlassian.net/browse/SCRUM-75) (épico [SCRUM-50](https://marianebiazzi21.atlassian.net/browse/SCRUM-50)) | Mariane | #11 |
+| [PO] Issues e vínculo com PRs | [SCRUM-81](https://marianebiazzi21.atlassian.net/browse/SCRUM-81) | João Pedro (organização das Issues), Luiz (este relatório) | Issue #7, #12 |
+| Maestro: ambiente de teste | [SCRUM-90](https://marianebiazzi21.atlassian.net/browse/SCRUM-90) | Felipe | #8, #10 |
+| [BE] SMTP externo | [SCRUM-33](https://marianebiazzi21.atlassian.net/browse/SCRUM-33) | Luiz | #2 |
+| Subtarefas [FE] do portal | sem chave identificada | João Paulo | #6 |
 
 ## Pendências de rastreabilidade
 
@@ -121,9 +123,8 @@ Os links de commit e de PR levam ao GitHub.
 2. **A US-21 não está na `main`.** O commit `90284b7` ficou na branch `claude/gifted-gates-nnw613` e não tem PR.
    A matriz de rastreabilidade marca o requisito RT05 (US-21, SCRUM-90) como concluído; hoje só a parte do
    Maestro (SCRUM-90, PR #8) está na `main`.
-3. **A chave `SCRUM-nn` só aparece em cinco tickets** (SCRUM-53, 68, 70, 81 e 90), além do épico SCRUM-50. Nos três casos em que as duas
-   formas aparecem juntas (US-03/SCRUM-53, US-18/SCRUM-68 e US-20/SCRUM-70), a chave do Jira é o número da US
-   mais 50. Confira no Jira antes de usar essa conta para os outros.
+3. **A chave `SCRUM-nn` só aparece em cinco tickets nos commits e branches** (SCRUM-53, 68, 70, 81 e 90), além do
+   épico SCRUM-50. As demais chaves da tabela "Por ticket" foram tiradas do Jira, não do histórico do Git.
 4. **Nenhum PR tem `Closes #N`** e só existe uma Issue no GitHub (#7). Os critérios de aceite do SCRUM-81 pedem
    uma Issue por ticket da sprint, com responsável.
 5. **Os PRs #1 a #11 não têm revisão registrada** no GitHub (nenhum "Approve").
