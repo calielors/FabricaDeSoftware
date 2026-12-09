@@ -44,6 +44,9 @@ jobs:
       - name: Testes unitários (configuração de SMTP)
         run: npm run smtp:test
 
+      - name: Testes unitários (evidência do E2E)
+        run: npm run e2e:test
+
       - name: Build web
         env:
           CI: 1

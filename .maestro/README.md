@@ -41,3 +41,9 @@ pela linha de comando, passe com `-e`:
 ```
 maestro test -e SUPABASE_URL=http://127.0.0.1:54321 -e SUPABASE_ANON_KEY=... -e SERVICE_ROLE_KEY=... -e PACIENTE_CPF=123.456.789-00 -e PACIENTE_SENHA=... .maestro/Maestro/us03-impede-dupla-marcacao.yaml
 ```
+
+## Todos os fluxos de uma vez, no build do EAS
+
+`npm run e2e:maestro` roda todos os fluxos e lê sozinho as chaves do Supabase local e o paciente de teste do `supabase/seed.sql`.
+No GitHub Actions, o workflow **E2E** gera o build no EAS, roda esses fluxos no APK do build e registra o commit
+e o link do build. Veja [docs/build-e-e2e.md](../docs/build-e-e2e.md).

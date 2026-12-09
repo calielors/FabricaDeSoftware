@@ -1,0 +1,212 @@
+# E2E: gera o build do app no EAS e roda o Maestro nesse mesmo build, no mesmo commit.
+# O resumo da execução (aba Summary) mostra o commit, o link do build no expo.dev e o resultado
+# de cada fluxo. É a evidência pedida pelo professor. Detalhes em docs/build-e-e2e.md.
+#
+# Precisa do secret EXPO_TOKEN (Settings → Secrets and variables → Actions), criado por alguém com
+# acesso ao projeto `agendasus` no expo.dev. Sem ele, o push na main só avisa e não roda nada.
+#
+# O banco é o Supabase local criado do zero no runner, como no CI: nada toca o banco da demonstração.
+name: E2E (build EAS + Maestro)
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_id:
+        description: "ID de um build do EAS (perfil e2e) deste mesmo commit. Em branco: gera um build novo."
+        required: false
+        type: string
+  push:
+    branches: [main]
+    # Só quando muda algo que entra no app ou nos testes. Cada execução gasta um build do EAS.
+    paths:
+      - "app/**"
+      - "src/**"
+      - "assets/**"
+      - "supabase/**"
+      - ".maestro/**"
+      - "scripts/e2e/**"
+      - "app.json"
+      - "eas.json"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/e2e.yml"
+
+# Não cancela execução em andamento: o build já enfileirado no EAS continuaria gastando a cota.
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  preparo:
+    name: Conferir o EXPO_TOKEN
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      tem_token: ${{ steps.token.outputs.tem_token }}
+    steps:
+      - name: Conferir o secret EXPO_TOKEN
+        id: token
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          EVENTO: ${{ github.event_name }}
+        run: |
+          if [ -n "$EXPO_TOKEN" ]; then
+            echo "tem_token=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "tem_token=false" >> "$GITHUB_OUTPUT"
+          mensagem="O secret EXPO_TOKEN não está cadastrado neste repositório. Veja docs/build-e-e2e.md."
+          if [ "$EVENTO" = "workflow_dispatch" ]; then
+            echo "::error::$mensagem"
+            exit 1
+          fi
+          echo "::warning::$mensagem O E2E não foi executado."
+
+  e2e:
+    name: Build EAS + Maestro
+    needs: preparo
+    if: needs.preparo.outputs.tem_token == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      EXPO_NO_TELEMETRY: 1
+      SAIDA: e2e-resultado
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node.js (com cache das dependências)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar Java 17 (usado pelo Maestro)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Instalar dependências
+        run: npm ci
+
+      # A pasta e2e-resultado está no .gitignore: os arquivos gerados aqui não "sujam" o commit do build.
+      - name: Build no EAS (perfil e2e) e conferência do commit
+        id: build
+        env:
+          BUILD_ID: ${{ inputs.build_id }}
+        run: |
+          mkdir -p "$SAIDA"
+          npm install --global eas-cli@latest
+          if [ -n "$BUILD_ID" ]; then
+            eas build:view "$BUILD_ID" --json > "$SAIDA/build.json"
+          else
+            eas build --platform android --profile e2e --non-interactive --wait --json > "$SAIDA/build.json"
+          fi
+          node scripts/e2e/evidencia.mjs conferir-build --build "$SAIDA/build.json" --commit "$GITHUB_SHA"
+
+      - name: Baixar o APK do build
+        env:
+          APK_URL: ${{ steps.build.outputs.apk_url }}
+        run: curl --fail --location --retry 3 --silent --show-error --output "$SAIDA/app.apk" "$APK_URL"
+
+      # Mesmo banco do job "Banco" do CI, com a API, o Auth e as Edge Functions (login por CPF).
+      - name: Subir o Supabase local (migrations + seed)
+        run: npx supabase start -x studio,imgproxy,storage-api,realtime,logflare,vector,supavisor,postgres-meta
+
+      - name: Carregar os dados de teste do Maestro
+        run: docker exec -i supabase_db_FabricaDeSoftware psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f - < .maestro/dados-teste-local.sql
+
+      # As chaves são do banco descartável do runner; mesmo assim ficam mascaradas no log.
+      - name: Ler as chaves do Supabase local
+        run: |
+          npx supabase status -o env > "$RUNNER_TEMP/supabase.env"
+          anon="$(sed -n 's/^ANON_KEY="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "$RUNNER_TEMP/supabase.env")"
+          service="$(sed -n 's/^SERVICE_ROLE_KEY="\{0,1\}\([^"]*\)"\{0,1\}$/\1/p' "$RUNNER_TEMP/supabase.env")"
+          if [ -z "$anon" ] || [ -z "$service" ]; then
+            echo "::error::Não consegui ler ANON_KEY e SERVICE_ROLE_KEY de 'supabase status'."
+            exit 1
+          fi
+          echo "::add-mask::$anon"
+          echo "::add-mask::$service"
+          echo "SUPABASE_ANON_KEY=$anon" >> "$GITHUB_ENV"
+          echo "SERVICE_ROLE_KEY=$service" >> "$GITHUB_ENV"
+
+      # O development build busca o JavaScript no Metro. O Metro serve o código deste mesmo commit,
+      # apontando o app para o Supabase local (10.0.2.2 é o runner, visto de dentro do emulador).
+      - name: Subir o Metro e preparar o bundle Android
+        env:
+          EXPO_PUBLIC_SUPABASE_URL: http://10.0.2.2:54321
+        run: |
+          EXPO_PUBLIC_SUPABASE_ANON_KEY="$SUPABASE_ANON_KEY" \
+            nohup npx expo start --dev-client --port 8081 > "$SAIDA/metro.log" 2>&1 &
+          for tentativa in $(seq 1 60); do
+            if curl --silent --fail http://127.0.0.1:8081/status | grep -q "packager-status:running"; then
+              break
+            fi
+            sleep 2
+          done
+          curl --silent --fail http://127.0.0.1:8081/status | grep -q "packager-status:running" \
+            || { echo "::error::O Metro não subiu. Veja metro.log nos artefatos."; exit 1; }
+          # Pede o bundle uma vez para o Metro já deixar pronto (o primeiro pedido é o mais demorado).
+          # Se isso falhar, os testes ainda rodam: só o primeiro carregamento do app fica mais lento.
+          manifesto="$(curl --silent --fail -H 'expo-platform: android' -H 'accept: application/expo+json,application/json' http://127.0.0.1:8081/ || true)"
+          bundle="$(printf '%s' "$manifesto" | node -pe 'JSON.parse(require("fs").readFileSync(0, "utf8")).launchAsset.url' 2>/dev/null || true)"
+          if [ -z "$bundle" ] || ! curl --silent --fail --max-time 900 --output /dev/null "$bundle"; then
+            echo "::warning::Não foi possível preparar o bundle Android no Metro antes dos testes."
+          fi
+
+      - name: Instalar o Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+
+      - name: Liberar aceleração (KVM) para o emulador
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Rodar o Maestro no emulador com o APK do build
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          APK: e2e-resultado/app.apk
+          MAESTRO_DRIVER_STARTUP_TIMEOUT: 180000
+          MAESTRO_CLI_NO_ANALYTICS: 1
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          script: bash scripts/e2e/rodar-maestro.sh
+
+      - name: Publicar a evidência no resumo da execução
+        if: always() && steps.build.outcome == 'success'
+        run: |
+          versao="$(maestro --version 2>/dev/null | tail -n 1 || true)"
+          node scripts/e2e/evidencia.mjs relatorio \
+            --build "$SAIDA/build.json" \
+            --junit "$SAIDA/junit.xml" \
+            --commit "$GITHUB_SHA" \
+            --repositorio "$GITHUB_REPOSITORY" \
+            --execucao "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --maestro-versao "$versao" \
+            --saida "$SAIDA/evidencia.md"
+          cat "$SAIDA/evidencia.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Guardar relatório, capturas de tela e logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-${{ github.sha }}
+          if-no-files-found: ignore
+          path: |
+            e2e-resultado/evidencia.md
+            e2e-resultado/junit.xml
+            e2e-resultado/metro.log
+            e2e-resultado/debug/
